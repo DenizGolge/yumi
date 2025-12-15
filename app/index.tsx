@@ -1,28 +1,76 @@
 import { useAudioPlayer } from 'expo-audio';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { Dimensions, Image, ImageSourcePropType, TouchableOpacity, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Dimensions, Image, ImageSourcePropType, Text, TouchableOpacity, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
 
-const { width } = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
+
+// Star Component
+const Star = ({ style, delay, duration }: { style: any; delay: number; duration: number }) => {
+  const opacity = useSharedValue(0.3);
+  const scale = useSharedValue(0.8);
+
+  useEffect(() => {
+    opacity.value = withDelay(
+      delay,
+      withRepeat(withTiming(1, { duration: duration, easing: Easing.inOut(Easing.ease) }), -1, true)
+    );
+    scale.value = withDelay(
+      delay,
+      withRepeat(
+        withTiming(1.2, { duration: duration, easing: Easing.inOut(Easing.ease) }),
+        -1,
+        true
+      )
+    );
+  }, [delay, duration, opacity, scale]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    opacity: opacity.value,
+    transform: [{ scale: scale.value }],
+  }));
+
+  return (
+    <Animated.View
+      style={[style, animatedStyle, { alignItems: 'center', justifyContent: 'center' }]}>
+      <Text style={{ fontSize: style.width, color: '#FFF' }}>✨</Text>
+    </Animated.View>
+  );
+};
 
 export default function Home() {
   const [isBlinking, setIsBlinking] = useState(false);
   const scale = useSharedValue(1);
 
+  // Generate random stars
+  const stars = useMemo(
+    () =>
+      Array.from({ length: 20 }).map((_, i) => ({
+        id: i,
+        left: Math.random() * width,
+        top: Math.random() * height,
+        size: Math.random() * 15 + 10,
+        delay: Math.random() * 2000,
+        duration: Math.random() * 1000 + 1000,
+      })),
+    []
+  );
+
   const player = useAudioPlayer(require('../assets/music/lofi-background-music.mp3'));
 
   useEffect(() => {
-    // player.loop = true;
-    // player.volume = 0.5;
-    // player.play();
+    player.loop = true;
+    player.volume = 0.5;
+    player.play();
   }, [player]);
 
   useEffect(() => {
@@ -71,6 +119,22 @@ export default function Home() {
         style={{ position: 'absolute', width: '100%', height: '100%' }}
         resizeMode="cover"
       />
+
+      {/* Twinkling Stars */}
+      {stars.map((star) => (
+        <Star
+          key={star.id}
+          style={{
+            position: 'absolute',
+            left: star.left,
+            top: star.top,
+            width: star.size,
+            height: star.size,
+          }}
+          delay={star.delay}
+          duration={star.duration}
+        />
+      ))}
 
       {/* Main Content */}
       <View className="relative flex-1 items-center justify-center">
