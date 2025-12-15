@@ -1,10 +1,37 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { Dimensions, Image, ImageSourcePropType, TouchableOpacity, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 
 const { width } = Dimensions.get('window');
 
 export default function Home() {
+  const scale = useSharedValue(1);
+
+  useEffect(() => {
+    scale.value = withRepeat(
+      withTiming(1.05, {
+        duration: 3000,
+        easing: Easing.inOut(Easing.ease),
+      }),
+      -1,
+      true
+    );
+  }, [scale]);
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ scaleY: scale.value }],
+    };
+  });
+
   return (
     <View className="flex-1">
       <StatusBar style="auto" />
@@ -23,9 +50,9 @@ export default function Home() {
         <View className="absolute h-[340px] w-[340px] rounded-full bg-white/40 blur-2xl" />
 
         {/* Character Image */}
-        <Image
+        <Animated.Image
           source={require('../assets/characters/yumi/yumi_base.png')}
-          style={{ width: width * 0.8, height: width * 0.8 }}
+          style={[{ width: width * 0.8, height: width * 0.8 }, animatedStyle]}
           resizeMode="contain"
         />
       </View>
