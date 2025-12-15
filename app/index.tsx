@@ -20,9 +20,9 @@ export default function Home() {
   const player = useAudioPlayer(require('../assets/music/lofi-background-music.mp3'));
 
   useEffect(() => {
-    player.loop = true;
-    player.volume = 0.5;
-    player.play();
+    // player.loop = true;
+    // player.volume = 0.5;
+    // player.play();
   }, [player]);
 
   useEffect(() => {
