@@ -1,6 +1,7 @@
+import { useAudioPlayer } from 'expo-audio';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Dimensions, Image, ImageSourcePropType, TouchableOpacity, View } from 'react-native';
 import Animated, {
   Easing,
@@ -13,7 +14,16 @@ import Animated, {
 const { width } = Dimensions.get('window');
 
 export default function Home() {
+  const [isBlinking, setIsBlinking] = useState(false);
   const scale = useSharedValue(1);
+
+  const player = useAudioPlayer(require('../assets/music/lofi-background-music.mp3'));
+
+  useEffect(() => {
+    player.loop = true;
+    player.volume = 0.5;
+    player.play();
+  }, [player]);
 
   useEffect(() => {
     scale.value = withRepeat(
@@ -25,6 +35,24 @@ export default function Home() {
       true
     );
   }, [scale]);
+
+  useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const scheduleBlink = () => {
+      const delay = Math.random() * 4000 + 2000;
+      timeoutId = setTimeout(() => {
+        setIsBlinking(true);
+        setTimeout(() => {
+          setIsBlinking(false);
+          scheduleBlink();
+        }, 150);
+      }, delay);
+    };
+
+    scheduleBlink();
+    return () => clearTimeout(timeoutId);
+  }, []);
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -51,7 +79,11 @@ export default function Home() {
 
         {/* Character Image */}
         <Animated.Image
-          source={require('../assets/characters/yumi/yumi_base.png')}
+          source={
+            isBlinking
+              ? require('../assets/characters/yumi/yumi_blink.png')
+              : require('../assets/characters/yumi/yumi_base.png')
+          }
           style={[{ width: width * 0.8, height: width * 0.8 }, animatedStyle]}
           resizeMode="contain"
         />
