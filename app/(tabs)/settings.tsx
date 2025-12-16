@@ -1,9 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Switch, Text, View } from 'react-native';
 import { useSettings } from '../context/SettingsContext';
 
 export default function Settings() {
+  const { t, i18n } = useTranslation();
+  const isTurkish = i18n.language === 'tr';
+
+  const toggleLanguage = () => {
+    i18n.changeLanguage(isTurkish ? 'en' : 'tr');
+  };
   const {
     musicEnabled,
     setMusicEnabled,
@@ -34,7 +41,7 @@ export default function Settings() {
           icon="musical-notes"
           iconColor="#F472B6"
           bgColor="#E0F2FE"
-          label="Music"
+          label={t('settings.music.label')}
           value={musicEnabled}
           onValueChange={setMusicEnabled}
           trackColor="#A7F3D0"
@@ -46,7 +53,7 @@ export default function Settings() {
           icon="volume-high"
           iconColor="#A78BFA"
           bgColor="#E0F2FE"
-          label="Sound Effects"
+          label={t('settings.sfx.label')}
           value={sfxEnabled}
           onValueChange={setSfxEnabled}
           trackColor="#FBCFE8"
@@ -58,11 +65,23 @@ export default function Settings() {
           icon="notifications"
           iconColor="#FBBF24"
           bgColor="#E0F2FE"
-          label="Notifications"
+          label={t('settings.notifications.label') || 'Notifications'} // Fallback for now if not in JSON
           value={notificationsEnabled}
           onValueChange={setNotificationsEnabled}
           trackColor="#FED7AA"
           thumbColor="#9CA3AF"
+        />
+
+        {/* Language Setting */}
+        <SettingItem
+          icon="language"
+          iconColor="#60A5FA" // Blue for language
+          bgColor="#E0F2FE"
+          label={t('settings.language.label')}
+          value={isTurkish}
+          onValueChange={toggleLanguage}
+          trackColor="#93C5FD"
+          thumbColor={isTurkish ? '#EF4444' : '#3B82F6'} // Red for TR, Blue for EN (simulation)
         />
       </View>
     </View>

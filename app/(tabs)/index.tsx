@@ -2,6 +2,7 @@ import { useAudioPlayer } from 'expo-audio';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dimensions, Image, ImageSourcePropType, Text, TouchableOpacity, View } from 'react-native';
 import Animated, {
   Easing,
@@ -15,6 +16,21 @@ import { SpeechBubble } from '../../src/components/SpeechBubble';
 import { useSettings } from '../context/SettingsContext';
 
 const { width, height } = Dimensions.get('window');
+
+const voiceAssets = {
+  en: {
+    sleepy: require('../../assets/audio/voice/en/voice_sleepy_en.mp3'),
+    bored: require('../../assets/audio/voice/en/voice_bored_en.mp3'),
+    sad: require('../../assets/audio/voice/en/voice_sad_en.mp3'),
+    happy: require('../../assets/audio/voice/en/voice_happy_en.mp3'),
+  },
+  tr: {
+    sleepy: require('../../assets/audio/voice/tr/voice_sleepy_tr.mp3'),
+    bored: require('../../assets/audio/voice/tr/voice_bored_tr.mp3'),
+    sad: require('../../assets/audio/voice/tr/voice_sad_tr.mp3'),
+    happy: require('../../assets/audio/voice/tr/voice_happy_tr.mp3'),
+  },
+};
 
 // Star Component
 const Star = ({ style, delay, duration }: { style: any; delay: number; duration: number }) => {
@@ -54,11 +70,26 @@ export default function Home() {
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [currentMessage, setCurrentMessage] = useState<string | null>(null);
   const scale = useSharedValue(1);
-  const { musicEnabled } = useSettings();
+  const { musicEnabled, sfxEnabled } = useSettings();
+  const { t, i18n } = useTranslation();
+
+  const currentLang = (i18n.language === 'tr' ? 'tr' : 'en') as keyof typeof voiceAssets;
+
+  const sleepyPlayer = useAudioPlayer(voiceAssets[currentLang].sleepy);
+  const boredPlayer = useAudioPlayer(voiceAssets[currentLang].bored);
+  const sadPlayer = useAudioPlayer(voiceAssets[currentLang].sad);
+  const happyPlayer = useAudioPlayer(voiceAssets[currentLang].happy);
 
   const handleMoodPress = (mood: string, message: string) => {
     setSelectedMood(mood);
     setCurrentMessage(message);
+
+    if (sfxEnabled) {
+      if (mood === 'sleepy') sleepyPlayer.play();
+      if (mood === 'bored') boredPlayer.play();
+      if (mood === 'sad') sadPlayer.play();
+      if (mood === 'happy') happyPlayer.play();
+    }
   };
 
   // Generate random stars
@@ -189,28 +220,28 @@ export default function Home() {
         {/* Sleepy */}
         <ActionButton
           imageSource={require('../../assets/icons/mood/mood_sleepy.png')}
-          onPress={() => handleMoodPress('sleepy', 'Let’s slow down together.')}
+          onPress={() => handleMoodPress('sleepy', t('mood.sleepy.message'))}
           active={selectedMood === 'sleepy'}
         />
 
         {/* Bored */}
         <ActionButton
           imageSource={require('../../assets/icons/mood/mood_bored.png')}
-          onPress={() => handleMoodPress('bored', 'Maybe a tiny change?')}
+          onPress={() => handleMoodPress('bored', t('mood.bored.message'))}
           active={selectedMood === 'bored'}
         />
 
         {/* Sad */}
         <ActionButton
           imageSource={require('../../assets/icons/mood/mood_sad.png')}
-          onPress={() => handleMoodPress('sad', 'It’s okay to feel this way.')}
+          onPress={() => handleMoodPress('sad', t('mood.sad.message'))}
           active={selectedMood === 'sad'}
         />
 
         {/* Happy */}
         <ActionButton
           imageSource={require('../../assets/icons/mood/mood_happy.png')}
-          onPress={() => handleMoodPress('happy', 'I like seeing you smile.')}
+          onPress={() => handleMoodPress('happy', t('mood.happy.message'))}
           active={selectedMood === 'happy'}
         />
       </View>

@@ -1,8 +1,11 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Tabs } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 import { Image, View } from 'react-native';
 
 export default function TabLayout() {
+  const { t } = useTranslation();
+
   return (
     <Tabs
       screenOptions={{
@@ -44,7 +47,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="about"
         options={{
-          title: 'About',
+          title: t('tabs.about'),
           tabBarIcon: ({ focused }) => (
             <View
               style={{
@@ -68,7 +71,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
+          title: t('tabs.home'),
           tabBarLabelStyle: {
             bottom: 0,
             fontSize: 18,
@@ -118,7 +121,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: 'Settings',
+          title: t('tabs.settings'),
           tabBarIcon: ({ focused }) => (
             <View
               style={{

@@ -1,4 +1,5 @@
 import '../global.css';
+import '../src/i18n';
 
 import { Jua_400Regular, useFonts } from '@expo-google-fonts/jua';
 import { Stack } from 'expo-router';
