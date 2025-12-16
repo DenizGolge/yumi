@@ -11,7 +11,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
-import { SpeechBubble } from '../../components/SpeechBubble';
+import { SpeechBubble } from '../../src/components/SpeechBubble';
 import { useSettings } from '../context/SettingsContext';
 
 const { width, height } = Dimensions.get('window');
@@ -166,9 +166,17 @@ export default function Home() {
           {/* Character Image */}
           <Animated.Image
             source={
-              isBlinking
-                ? require('../../assets/characters/yumi/yumi_blink.png')
-                : require('../../assets/characters/yumi/yumi_base.png')
+              selectedMood === 'sleepy'
+                ? require('../../assets/characters/yumi/yumi_sleepy.png')
+                : selectedMood === 'bored'
+                  ? require('../../assets/characters/yumi/yumi_bored.png')
+                  : selectedMood === 'sad'
+                    ? require('../../assets/characters/yumi/yumi_sad.png')
+                    : selectedMood === 'happy'
+                      ? require('../../assets/characters/yumi/yumi_happy.png')
+                      : isBlinking
+                        ? require('../../assets/characters/yumi/yumi_blink.png')
+                        : require('../../assets/characters/yumi/yumi_base.png')
             }
             style={[{ width: width * 0.8, height: width * 0.8 }, animatedStyle]}
             resizeMode="contain"
