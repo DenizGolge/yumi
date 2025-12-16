@@ -32,6 +32,9 @@
     "notifications": {
       "label": "Bildirimler"
     },
+    "darkmode": {
+      "label": "Karanlık Mod"
+    },
     "voice": {
       "label": "Yumi Konuşsun"
     },

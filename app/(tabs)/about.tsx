@@ -1,9 +1,13 @@
 import { Stack } from 'expo-router';
 import { Image, Text, View } from 'react-native';
 
+import { useSettings } from '../context/SettingsContext';
+
 export default function About() {
+  const { darkMode } = useSettings();
+
   return (
-    <View className="flex-1 items-center bg-white">
+    <View className={`flex-1 items-center ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
       <Stack.Screen options={{ headerShown: false }} />
 
       {/* Header Section */}

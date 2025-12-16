@@ -18,10 +18,12 @@ export default function Settings() {
     setSfxEnabled,
     notificationsEnabled,
     setNotificationsEnabled,
+    darkMode,
+    setDarkMode,
   } = useSettings();
 
   return (
-    <View className="flex-1 bg-white">
+    <View className={`flex-1 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
       <Stack.Screen options={{ headerShown: false }} />
       {/* Header Section with Cloud and Gear */}
       <View className="items-center rounded-b-[50px] bg-[#E0F2FE] pb-8 pt-16">
@@ -58,6 +60,18 @@ export default function Settings() {
           onValueChange={setSfxEnabled}
           trackColor="#FBCFE8"
           thumbColor="#FDE68A"
+        />
+
+        {/* Dark Mode Setting */}
+        <SettingItem
+          icon="moon"
+          iconColor="#6366F1"
+          bgColor="#E0F2FE"
+          label={t('settings.darkmode.label')}
+          value={darkMode}
+          onValueChange={setDarkMode}
+          trackColor="#818CF8"
+          thumbColor="#C7D2FE"
         />
 
         {/* Notifications Setting */}
@@ -115,7 +129,9 @@ const SettingItem = ({
         className="mr-4 h-16 w-16 items-center justify-center rounded-full">
         <Ionicons name={icon} size={32} color={iconColor} />
       </View>
-      <Text className="text-xl font-bold text-slate-500">{label}</Text>
+      <Text className={`text-xl font-bold ${value ? 'text-slate-500' : 'text-slate-500'}`}>
+        {label}
+      </Text>
     </View>
 
     <Switch

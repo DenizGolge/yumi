@@ -70,7 +70,7 @@ export default function Home() {
   const [selectedMood, setSelectedMood] = useState<string | null>(null);
   const [currentMessage, setCurrentMessage] = useState<string | null>(null);
   const scale = useSharedValue(1);
-  const { musicEnabled, sfxEnabled } = useSettings();
+  const { musicEnabled, sfxEnabled, darkMode } = useSettings();
   const { t, i18n } = useTranslation();
 
   const currentLang = (i18n.language === 'tr' ? 'tr' : 'en') as keyof typeof voiceAssets;
@@ -163,7 +163,11 @@ export default function Home() {
 
       {/* Background Image */}
       <Image
-        source={require('../../assets/backgrounds/bg_home.png')}
+        source={
+          darkMode
+            ? require('../../assets/backgrounds/bg_home_dark.png')
+            : require('../../assets/backgrounds/bg_home.png')
+        }
         style={{ position: 'absolute', width: '100%', height: '100%' }}
         resizeMode="cover"
       />
