@@ -137,7 +137,7 @@ export default function Home() {
       ))}
 
       {/* Main Content */}
-      <View className="relative flex-1 items-center justify-center">
+      <View className="relative mt-36 flex-1 items-center justify-center">
         {/* White background glow/cloud shape behind character */}
         <View className="absolute h-[340px] w-[340px] rounded-full bg-white/40 blur-2xl" />
 
@@ -154,7 +154,7 @@ export default function Home() {
       </View>
 
       {/* Bottom Action Bar */}
-      <View className="w-full flex-row items-center justify-evenly px-4 pb-24">
+      <View className="w-full flex-row items-center justify-evenly px-4 pb-56">
         {/* Sleepy */}
         <ActionButton imageSource={require('../../assets/icons/mood/mood_sleepy.png')} />
 
