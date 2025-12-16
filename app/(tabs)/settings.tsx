@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Switch, Text, View } from 'react-native';
+import { ScrollView, Switch, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useSettings } from '../context/SettingsContext';
 
 export default function Settings() {
@@ -23,82 +24,78 @@ export default function Settings() {
   } = useSettings();
 
   return (
-    <View className={`flex-1 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
+    <SafeAreaView className={`flex-1 ${darkMode ? 'bg-gray-900' : 'bg-white'}`}>
       <Stack.Screen options={{ headerShown: false }} />
-      {/* Header Section with Cloud and Gear */}
-      <View className="items-center rounded-b-[50px] bg-[#E0F2FE] pb-8 pt-16">
-        <View className="items-center justify-center">
-          {/* Cloud shape simulation */}
-          <View className="absolute bottom-0 h-24 w-40 rounded-full bg-white opacity-80" />
-          <View className="z-10 rounded-full bg-white p-4 shadow-sm">
-            <Ionicons name="settings-outline" size={40} color="#9CA3AF" />
-          </View>
+      <ScrollView>
+        <Text
+          className="mt-4 text-center text-3xl text-slate-600"
+          style={{ fontFamily: 'CherryBombOne_400Regular' }}>
+          {t('settings.title')}
+        </Text>
+
+        <View className="flex-1 px-8 pt-10">
+          {/* Music Setting */}
+          <SettingItem
+            icon="musical-notes"
+            iconColor="#F472B6"
+            bgColor="#E0F2FE"
+            label={t('settings.music.label')}
+            value={musicEnabled}
+            onValueChange={setMusicEnabled}
+            trackColor="#A7F3D0"
+            thumbColor="#FBCFE8"
+          />
+
+          {/* Sound Effects Setting */}
+          <SettingItem
+            icon="volume-high"
+            iconColor="#A78BFA"
+            bgColor="#E0F2FE"
+            label={t('settings.sfx.label')}
+            value={sfxEnabled}
+            onValueChange={setSfxEnabled}
+            trackColor="#FBCFE8"
+            thumbColor="#FDE68A"
+          />
+
+          {/* Dark Mode Setting */}
+          <SettingItem
+            icon="moon"
+            iconColor="#6366F1"
+            bgColor="#E0F2FE"
+            label={t('settings.darkmode.label')}
+            value={darkMode}
+            onValueChange={setDarkMode}
+            trackColor="#818CF8"
+            thumbColor="#C7D2FE"
+          />
+
+          {/* Notifications Setting */}
+          <SettingItem
+            icon="notifications"
+            iconColor="#FBBF24"
+            bgColor="#E0F2FE"
+            label={t('settings.notifications.label') || 'Notifications'} // Fallback for now if not in JSON
+            value={notificationsEnabled}
+            onValueChange={setNotificationsEnabled}
+            trackColor="#FED7AA"
+            thumbColor="#9CA3AF"
+          />
+
+          {/* Language Setting */}
+          <SettingItem
+            icon="language"
+            iconColor="#60A5FA" // Blue for language
+            bgColor="#E0F2FE"
+            label={t('settings.language.label')}
+            value={isTurkish}
+            onValueChange={toggleLanguage}
+            trackColor="#93C5FD"
+            thumbColor={isTurkish ? '#EF4444' : '#3B82F6'} // Red for TR, Blue for EN (simulation)
+          />
         </View>
-        {/* Title is hidden in the design or just the icon? Image suggests Icon in cloud. */}
-      </View>
-
-      <View className="flex-1 px-8 pt-10">
-        {/* Music Setting */}
-        <SettingItem
-          icon="musical-notes"
-          iconColor="#F472B6"
-          bgColor="#E0F2FE"
-          label={t('settings.music.label')}
-          value={musicEnabled}
-          onValueChange={setMusicEnabled}
-          trackColor="#A7F3D0"
-          thumbColor="#FBCFE8"
-        />
-
-        {/* Sound Effects Setting */}
-        <SettingItem
-          icon="volume-high"
-          iconColor="#A78BFA"
-          bgColor="#E0F2FE"
-          label={t('settings.sfx.label')}
-          value={sfxEnabled}
-          onValueChange={setSfxEnabled}
-          trackColor="#FBCFE8"
-          thumbColor="#FDE68A"
-        />
-
-        {/* Dark Mode Setting */}
-        <SettingItem
-          icon="moon"
-          iconColor="#6366F1"
-          bgColor="#E0F2FE"
-          label={t('settings.darkmode.label')}
-          value={darkMode}
-          onValueChange={setDarkMode}
-          trackColor="#818CF8"
-          thumbColor="#C7D2FE"
-        />
-
-        {/* Notifications Setting */}
-        <SettingItem
-          icon="notifications"
-          iconColor="#FBBF24"
-          bgColor="#E0F2FE"
-          label={t('settings.notifications.label') || 'Notifications'} // Fallback for now if not in JSON
-          value={notificationsEnabled}
-          onValueChange={setNotificationsEnabled}
-          trackColor="#FED7AA"
-          thumbColor="#9CA3AF"
-        />
-
-        {/* Language Setting */}
-        <SettingItem
-          icon="language"
-          iconColor="#60A5FA" // Blue for language
-          bgColor="#E0F2FE"
-          label={t('settings.language.label')}
-          value={isTurkish}
-          onValueChange={toggleLanguage}
-          trackColor="#93C5FD"
-          thumbColor={isTurkish ? '#EF4444' : '#3B82F6'} // Red for TR, Blue for EN (simulation)
-        />
-      </View>
-    </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 

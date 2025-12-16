@@ -172,6 +172,21 @@ export default function Home() {
         resizeMode="cover"
       />
 
+      {/* Title */}
+      <View className="absolute top-16 w-full items-center">
+        <Text
+          style={{
+            fontFamily: 'CherryBombOne_400Regular',
+            fontSize: 48,
+            color: 'white',
+            textShadowColor: 'rgba(255, 105, 180, 0.5)',
+            textShadowOffset: { width: 2, height: 2 },
+            textShadowRadius: 4,
+          }}>
+          Yumi
+        </Text>
+      </View>
+
       {/* Twinkling Stars */}
       {stars.map((star) => (
         <Star
