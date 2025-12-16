@@ -11,6 +11,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
+import { SpeechBubble } from '../../components/SpeechBubble';
 import { useSettings } from '../context/SettingsContext';
 
 const { width, height } = Dimensions.get('window');
@@ -50,8 +51,15 @@ const Star = ({ style, delay, duration }: { style: any; delay: number; duration:
 
 export default function Home() {
   const [isBlinking, setIsBlinking] = useState(false);
+  const [selectedMood, setSelectedMood] = useState<string | null>(null);
+  const [currentMessage, setCurrentMessage] = useState<string | null>(null);
   const scale = useSharedValue(1);
   const { musicEnabled } = useSettings();
+
+  const handleMoodPress = (mood: string, message: string) => {
+    setSelectedMood(mood);
+    setCurrentMessage(message);
+  };
 
   // Generate random stars
   const stars = useMemo(
@@ -150,41 +158,74 @@ export default function Home() {
         {/* White background glow/cloud shape behind character */}
         <View className="absolute h-[340px] w-[340px] rounded-full bg-white/40 blur-2xl" />
 
-        {/* Character Image */}
-        <Animated.Image
-          source={
-            isBlinking
-              ? require('../../assets/characters/yumi/yumi_blink.png')
-              : require('../../assets/characters/yumi/yumi_base.png')
-          }
-          style={[{ width: width * 0.8, height: width * 0.8 }, animatedStyle]}
-          resizeMode="contain"
-        />
+        {/* Character Container */}
+        <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+          {/* Speech Bubble */}
+          {currentMessage && <SpeechBubble text={currentMessage} />}
+
+          {/* Character Image */}
+          <Animated.Image
+            source={
+              isBlinking
+                ? require('../../assets/characters/yumi/yumi_blink.png')
+                : require('../../assets/characters/yumi/yumi_base.png')
+            }
+            style={[{ width: width * 0.8, height: width * 0.8 }, animatedStyle]}
+            resizeMode="contain"
+          />
+        </View>
       </View>
 
       {/* Bottom Action Bar */}
       <View className="w-full flex-row items-center justify-evenly px-4 pb-56">
         {/* Sleepy */}
-        <ActionButton imageSource={require('../../assets/icons/mood/mood_sleepy.png')} />
+        <ActionButton
+          imageSource={require('../../assets/icons/mood/mood_sleepy.png')}
+          onPress={() => handleMoodPress('sleepy', 'Let’s slow down together.')}
+          active={selectedMood === 'sleepy'}
+        />
 
         {/* Bored */}
-        <ActionButton imageSource={require('../../assets/icons/mood/mood_bored.png')} />
+        <ActionButton
+          imageSource={require('../../assets/icons/mood/mood_bored.png')}
+          onPress={() => handleMoodPress('bored', 'Maybe a tiny change?')}
+          active={selectedMood === 'bored'}
+        />
 
         {/* Sad */}
-        <ActionButton imageSource={require('../../assets/icons/mood/mood_sad.png')} />
+        <ActionButton
+          imageSource={require('../../assets/icons/mood/mood_sad.png')}
+          onPress={() => handleMoodPress('sad', 'It’s okay to feel this way.')}
+          active={selectedMood === 'sad'}
+        />
 
         {/* Happy */}
-        <ActionButton imageSource={require('../../assets/icons/mood/mood_happy.png')} />
+        <ActionButton
+          imageSource={require('../../assets/icons/mood/mood_happy.png')}
+          onPress={() => handleMoodPress('happy', 'I like seeing you smile.')}
+          active={selectedMood === 'happy'}
+        />
       </View>
     </View>
   );
 }
 
 // Helper component for buttons
-const ActionButton = ({ imageSource }: { imageSource: ImageSourcePropType }) => (
+const ActionButton = ({
+  imageSource,
+  onPress,
+  active,
+}: {
+  imageSource: ImageSourcePropType;
+  onPress: () => void;
+  active?: boolean;
+}) => (
   <TouchableOpacity
-    className="items-center justify-center rounded-full border-4 border-white/50 shadow-lg"
-    activeOpacity={0.7}>
+    className={`items-center justify-center rounded-full border-4 shadow-lg ${
+      active ? 'border-pink-300 bg-white/20' : 'border-white/50'
+    }`}
+    activeOpacity={0.7}
+    onPress={onPress}>
     <Image source={imageSource} style={{ width: 80, height: 80 }} resizeMode="contain" />
   </TouchableOpacity>
 );
