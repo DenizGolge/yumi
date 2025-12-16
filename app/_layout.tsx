@@ -2,6 +2,7 @@ import '../global.css';
 
 import { Jua_400Regular, useFonts } from '@expo-google-fonts/jua';
 import { Stack } from 'expo-router';
+import { SettingsProvider } from './context/SettingsContext';
 
 export default function Layout() {
   const [loaded] = useFonts({
@@ -13,8 +14,10 @@ export default function Layout() {
   }
 
   return (
-    <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-    </Stack>
+    <SettingsProvider>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+      </Stack>
+    </SettingsProvider>
   );
 }

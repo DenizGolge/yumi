@@ -11,6 +11,7 @@ import Animated, {
   withRepeat,
   withTiming,
 } from 'react-native-reanimated';
+import { useSettings } from '../context/SettingsContext';
 
 const { width, height } = Dimensions.get('window');
 
@@ -50,6 +51,7 @@ const Star = ({ style, delay, duration }: { style: any; delay: number; duration:
 export default function Home() {
   const [isBlinking, setIsBlinking] = useState(false);
   const scale = useSharedValue(1);
+  const { musicEnabled } = useSettings();
 
   // Generate random stars
   const stars = useMemo(
@@ -70,8 +72,15 @@ export default function Home() {
   useEffect(() => {
     player.loop = true;
     player.volume = 0.5;
-    //player.play();
   }, [player]);
+
+  useEffect(() => {
+    if (musicEnabled) {
+      player.play();
+    } else {
+      player.pause();
+    }
+  }, [musicEnabled, player]);
 
   useEffect(() => {
     scale.value = withRepeat(

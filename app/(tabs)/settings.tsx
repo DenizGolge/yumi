@@ -1,12 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
-import { useState } from 'react';
 import { Switch, Text, View } from 'react-native';
+import { useSettings } from '../context/SettingsContext';
 
 export default function Settings() {
-  const [musicEnabled, setMusicEnabled] = useState(true);
-  const [sfxEnabled, setSfxEnabled] = useState(true);
-  const [notificationsEnabled, setNotificationsEnabled] = useState(false);
+  const {
+    musicEnabled,
+    setMusicEnabled,
+    sfxEnabled,
+    setSfxEnabled,
+    notificationsEnabled,
+    setNotificationsEnabled,
+  } = useSettings();
 
   return (
     <View className="flex-1 bg-white">
