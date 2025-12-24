@@ -1,16 +1,18 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 
 // TODO: Replace with your actual Firebase config keys
 const firebaseConfig = {
-  apiKey: 'AIzaSyBQZnsxezH_CveER063tF_WuWup5ekLM_0',
-  authDomain: 'yumi-fea74.firebaseapp.com',
-  projectId: 'yumi-fea74',
-  storageBucket: 'yumi-fea74.firebasestorage.app',
-  messagingSenderId: '203561082194',
-  appId: '1:203561082194:web:b9c1ee5c83338d83c16e8b',
-  measurementId: 'G-T71FCJKL4Y',
+  apiKey: 'AIzaSyD300JrFfPT5tAtBDySNd8QmqY5RTeIrm8',
+  authDomain: 'odev20-da203.firebaseapp.com',
+  projectId: 'odev20-da203',
+  storageBucket: 'odev20-da203.firebasestorage.app',
+  messagingSenderId: '417939518726',
+  appId: '1:417939518726:web:c9aef921dfc4f436521a87',
+  measurementId: 'G-L90DWCMGG0',
 };
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export const db = getFirestore(app);

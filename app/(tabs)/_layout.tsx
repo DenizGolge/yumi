@@ -45,9 +45,9 @@ export default function TabLayout() {
         },
       }}>
       <Tabs.Screen
-        name="about"
+        name="community"
         options={{
-          title: t('tabs.about'),
+          title: t('tabs.community'),
           tabBarIcon: ({ focused }) => (
             <View
               style={{

@@ -1,6 +1,7 @@
 import { useAudioPlayer } from 'expo-audio';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Dimensions, Image, ImageSourcePropType, Text, TouchableOpacity, View } from 'react-native';
@@ -13,6 +14,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { SpeechBubble } from '../../src/components/SpeechBubble';
+import { db } from '../../src/config/firebase';
+import { useAuth } from '../context/AuthContext';
 import { useSettings } from '../context/SettingsContext';
 
 const { width, height } = Dimensions.get('window');
@@ -71,6 +74,7 @@ export default function Home() {
   const [currentMessage, setCurrentMessage] = useState<string | null>(null);
   const scale = useSharedValue(1);
   const { musicEnabled, sfxEnabled, darkMode } = useSettings();
+  const { user } = useAuth();
   const { t, i18n } = useTranslation();
 
   const currentLang = (i18n.language === 'tr' ? 'tr' : 'en') as keyof typeof voiceAssets;
@@ -89,6 +93,14 @@ export default function Home() {
       if (mood === 'bored') boredPlayer.play();
       if (mood === 'sad') sadPlayer.play();
       if (mood === 'happy') happyPlayer.play();
+    }
+
+    if (user) {
+      addDoc(collection(db, 'moods'), {
+        userEmail: user.email,
+        mood: mood,
+        timestamp: serverTimestamp(),
+      }).catch((error) => console.error('Error adding mood: ', error));
     }
   };
 
